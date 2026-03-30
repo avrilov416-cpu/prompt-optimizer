@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/request'
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 
 // 단순 메모리 기반 카운팅 (서버리스 환경에서는 휘발될 수 있으나, 1차적인 연속 클릭 방어용으로 유효함)
 const ipCache = new Map<string, { count: number; lastReset: number }>();
@@ -8,7 +8,7 @@ export function middleware(request: NextRequest) {
   // 최적화 API 경로(/api/optimize)에 대해서만 검문소 작동
   if (request.nextUrl.pathname.startsWith('/api/optimize')) {
     // Vercel 환경에서 접속자 IP 추출
-    const ip = request.headers.get('x-forwarded-for') || request.ip || '127.0.0.1';
+    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
     const now = Date.now();
     const dayInMs = 24 * 60 * 60 * 1000;
 
